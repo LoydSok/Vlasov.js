@@ -8,12 +8,17 @@ const getStringFromTemplate = (firstName, lastName) => `Hello, ${firstName} ${la
 const getChar = (str, index) => str[index - 1];
 
 const removeFirstOccurrences = (str, substr) => {
-    const index = str.indexOf(substr);
-    if (index === -1) {
-        return str;
+    
+    let start = str.indexOf(substr);
+    let end = start + substr.length;
+
+    // Если перед и после пробел
+    if ((start > 0 && str[start - 1] === ' ') && (end < str.length && str[end] === ' ')) {
+        start--; // то выбираем индекс с пробелом (можно и end++;)       
     }
-    return str.slice(0, index) + str.slice(index + substr.length);
-};
+    return str.slice(0, start) + str.slice(end);
+}
+console.log(removeFirstOccurrences('To be or not to be', 'not'));
 
 const getRectangleString = (width, height) => {
     if (width < 1 || height < 1) {
